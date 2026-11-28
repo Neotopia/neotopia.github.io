@@ -133,3 +133,21 @@ html { scroll-behavior: smooth; }
       0%, 100% { transform: scale(1); }
       50%      { transform: scale(1.15); }
     }
+
+    /* ── Accessibility ─────────────────────────────────── */
+    :focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; border-radius: 4px; }
+    .skip-link {
+      position: fixed; top: .75rem; left: .75rem; z-index: 100;
+      padding: .6rem 1rem; background: #0f766e; color: #fff; font-weight: 600;
+      border-radius: 8px; transform: translateY(-160%); transition: transform .2s ease-out;
+    }
+    .skip-link:focus { transform: none; }
+
+    /* ── Reduced motion: scenery stays still ─ */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wave-1, .wave-2, .wave-3, .wave-4,
+      .widget-float, .widget-float-delay,
+      .rabbit-track, .rabbit-track * { animation: none !important; }
+      .card-hover, .card-hover:hover { transition: none; transform: none; }
+    }

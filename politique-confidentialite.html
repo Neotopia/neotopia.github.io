@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind-config.js"></script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/tailwind-config.js?v=9"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
   <style>
     section + section { margin-top: 2.25rem; }
     h2 { scroll-margin-top: 90px; }
@@ -45,6 +45,8 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3VG4WXB"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
 
   <!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
   <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm border-b border-slate-100 z-50">
@@ -67,12 +69,12 @@
   </nav>
 
   <!-- ═══════════════════════════════════ CONTENT ═══════════════════════════════════ -->
-  <main class="max-w-3xl mx-auto px-6 pt-28 pb-20">
+  <main id="main" class="max-w-3xl mx-auto px-6 pt-28 pb-20">
 
     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-2" data-i18n="privacy.title">Privacy Policy</h1>
-    <p class="text-sm text-slate-400 mb-6" data-i18n="privacy.updated">Last updated: August 29, 2026</p>
+    <p class="text-sm text-slate-500 mb-6" data-i18n="privacy.updated">Last updated: August 29, 2026</p>
 
-    <p class="text-slate-600 leading-relaxed mb-10" data-i18n="privacy.intro" data-i18n-html>This site is a personal, non-commercial portfolio. For any question about your data, or to exercise your rights, you can write at any time to <a href="mailto:lisa.learning8@gmail.com" class="text-teal-600 hover:underline">lisa.learning8@gmail.com</a>.</p>
+    <p class="text-slate-600 leading-relaxed mb-10" data-i18n="privacy.intro" data-i18n-html>This site is a personal, non-commercial portfolio. For any question about your data, or to exercise your rights, you can write at any time to <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>.</p>
 
     <section>
       <h2 class="text-xl font-semibold text-slate-900 mb-2" data-i18n="privacy.s2.title">1. Data collected</h2>
@@ -92,7 +94,7 @@
     <section>
       <h2 class="text-xl font-semibold text-slate-900 mb-2" data-i18n="privacy.s5.title">4. Cookies used</h2>
       <p class="text-slate-600 leading-relaxed" data-i18n="privacy.s5.body">Only one category of cookie is used: audience measurement (Google Analytics 4). No advertising, social media, or third-party sharing cookies are set. The exact list of cookies, their names and lifetimes is available and kept up to date in the cookie consent banner.</p>
-      <button onclick="if (window.Cookiebot) Cookiebot.renew();" class="mt-3 text-sm font-medium text-teal-600 hover:underline" data-i18n="privacy.manageCookies" data-interaction-type="cta" data-section="privacy">Manage my cookie preferences</button>
+      <button onclick="if (window.Cookiebot) Cookiebot.renew();" class="mt-3 text-sm font-medium text-teal-700 hover:underline" data-i18n="privacy.manageCookies" data-interaction-type="cta" data-section="privacy">Manage my cookie preferences</button>
     </section>
 
     <section>
@@ -107,7 +109,7 @@
 
     <section>
       <h2 class="text-xl font-semibold text-slate-900 mb-2" data-i18n="privacy.s8.title">7. Your rights</h2>
-      <p class="text-slate-600 leading-relaxed" data-i18n="privacy.s8.body" data-i18n-html>Under GDPR, you have the right to access, rectify, erase, restrict, or object to the processing of your data, and to data portability. You can withdraw your consent at any time using the "Manage my cookie preferences" button above. To exercise any of these rights, contact <a href="mailto:lisa.learning8@gmail.com" class="text-teal-600 hover:underline">lisa.learning8@gmail.com</a>. You also have the right to lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-600 hover:underline">cnil.fr</a>).</p>
+      <p class="text-slate-600 leading-relaxed" data-i18n="privacy.s8.body" data-i18n-html>Under GDPR, you have the right to access, rectify, erase, restrict, or object to the processing of your data, and to data portability. You can withdraw your consent at any time using the "Manage my cookie preferences" button above. To exercise any of these rights, contact <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>. You also have the right to lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-700 hover:underline">cnil.fr</a>).</p>
     </section>
 
     <section>
@@ -124,7 +126,7 @@
 
   <!-- ═══════════════════════════════ FOOTER ══════════════════════════════════ -->
   <footer class="border-t border-slate-100 py-6">
-    <div class="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm text-slate-400">
+    <div class="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm text-slate-500">
       <span>© 2026 Lisa Momas</span>
       <button onclick="if (window.Cookiebot) Cookiebot.renew();" class="hover:text-teal-600 transition-colors"
          data-i18n="footer.cookies" data-interaction-type="cta" data-section="footer">Cookie settings</button>
@@ -137,9 +139,10 @@
     const translations = {
       en: {
         'nav.back': '← Back to portfolio',
+        'nav.skip': 'Skip to content',
         'privacy.title': 'Privacy Policy',
         'privacy.updated': 'Last updated: August 29, 2026',
-        'privacy.intro': 'This site is a personal, non-commercial portfolio. For any question about your data, or to exercise your rights, you can write at any time to <a href="mailto:lisa.learning8@gmail.com" class="text-teal-600 hover:underline">lisa.learning8@gmail.com</a>.',
+        'privacy.intro': 'This site is a personal, non-commercial portfolio. For any question about your data, or to exercise your rights, you can write at any time to <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>.',
         'privacy.s2.title': '1. Data collected',
         'privacy.s2.body': 'This site does not have a contact form and does not knowingly collect any directly identifying personal data. Once you consent to cookies, Google Analytics 4 automatically collects: pages viewed, clicks (categorised as interaction type, platform, page section, project name), device and browser type, approximate location (derived from an anonymised IP address), and the referring site. No advertising or social media tracking is used.',
         'privacy.s3.title': '2. Purpose',
@@ -154,7 +157,7 @@
         'privacy.s7.title': '6. Retention period',
         'privacy.s7.body': 'Analytics data is kept for a maximum of 14 months, in line with CNIL recommendations for audience-measurement cookies. Consent choices themselves are stored for up to 12 months.',
         'privacy.s8.title': '7. Your rights',
-        'privacy.s8.body': 'Under GDPR, you have the right to access, rectify, erase, restrict, or object to the processing of your data, and to data portability. You can withdraw your consent at any time using the "Manage my cookie preferences" button above. To exercise any of these rights, contact <a href="mailto:lisa.learning8@gmail.com" class="text-teal-600 hover:underline">lisa.learning8@gmail.com</a>. You also have the right to lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-600 hover:underline">cnil.fr</a>).',
+        'privacy.s8.body': 'Under GDPR, you have the right to access, rectify, erase, restrict, or object to the processing of your data, and to data portability. You can withdraw your consent at any time using the "Manage my cookie preferences" button above. To exercise any of these rights, contact <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>. You also have the right to lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-700 hover:underline">cnil.fr</a>).',
         'privacy.s9.title': '8. Security',
         'privacy.s9.body': 'This site is hosted on GitHub Pages and served exclusively over HTTPS.',
         'privacy.s10.title': '9. Changes to this policy',
@@ -163,9 +166,10 @@
       },
       fr: {
         'nav.back': '← Retour au portfolio',
+        'nav.skip': 'Aller au contenu',
         'privacy.title': 'Politique de confidentialité',
         'privacy.updated': 'Dernière mise à jour : 29 août 2026',
-        'privacy.intro': 'Ce site est un portfolio personnel, à but non commercial. Pour toute question sur vos données, ou pour exercer vos droits, vous pouvez écrire à tout moment à <a href="mailto:lisa.learning8@gmail.com" class="text-teal-600 hover:underline">lisa.learning8@gmail.com</a>.',
+        'privacy.intro': 'Ce site est un portfolio personnel, à but non commercial. Pour toute question sur vos données, ou pour exercer vos droits, vous pouvez écrire à tout moment à <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>.',
         'privacy.s2.title': '1. Données collectées',
         'privacy.s2.body': "Ce site ne comporte pas de formulaire de contact et ne collecte sciemment aucune donnée personnelle directement identifiante. Une fois votre consentement donné, Google Analytics 4 collecte automatiquement : les pages consultées, les clics (catégorisés par type d'interaction, plateforme, section de page, nom de projet), le type d'appareil et de navigateur, la localisation approximative (déduite d'une adresse IP anonymisée), et le site d'origine. Aucun traceur publicitaire ou de média social n'est utilisé.",
         'privacy.s3.title': '2. Finalité',
@@ -180,7 +184,7 @@
         'privacy.s7.title': '6. Durée de conservation',
         'privacy.s7.body': "Les données analytics sont conservées 14 mois maximum, conformément aux recommandations de la CNIL pour les cookies de mesure d'audience. Les choix de consentement eux-mêmes sont conservés jusqu'à 12 mois.",
         'privacy.s8.title': '7. Vos droits',
-        'privacy.s8.body': 'Conformément au RGPD, vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation et d\'opposition au traitement de vos données, ainsi que d\'un droit à la portabilité. Vous pouvez retirer votre consentement à tout moment via le bouton « Gérer mes préférences de cookies » ci-dessus. Pour exercer l\'un de ces droits, contactez <a href="mailto:lisa.learning8@gmail.com" class="text-teal-600 hover:underline">lisa.learning8@gmail.com</a>. Vous disposez également du droit d\'introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-600 hover:underline">cnil.fr</a>).',
+        'privacy.s8.body': 'Conformément au RGPD, vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation et d\'opposition au traitement de vos données, ainsi que d\'un droit à la portabilité. Vous pouvez retirer votre consentement à tout moment via le bouton « Gérer mes préférences de cookies » ci-dessus. Pour exercer l\'un de ces droits, contactez <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>. Vous disposez également du droit d\'introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-700 hover:underline">cnil.fr</a>).',
         'privacy.s9.title': '8. Sécurité',
         'privacy.s9.body': "Ce site est hébergé sur GitHub Pages et servi exclusivement en HTTPS.",
         'privacy.s10.title': '9. Modifications de cette politique',
@@ -190,7 +194,7 @@
     };
 
   </script>
-  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n.js?v=9"></script>
   <script src="assets/js/lang-router.js"></script>
 
   <script src="assets/js/tracking.js"></script>

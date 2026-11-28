@@ -26,6 +26,8 @@
       }
     });
 
+    if (dict['meta.title']) document.title = dict['meta.title'];
+
     document.documentElement.lang = lang;
 
     var btnEn = document.getElementById('btn-en');
