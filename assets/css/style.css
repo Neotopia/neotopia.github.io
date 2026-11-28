@@ -1,4 +1,4 @@
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
     .gradient-text {
       color: #0f766e;
@@ -59,7 +59,7 @@ html { scroll-behavior: smooth; }
     .rabbit-track {
       position: relative;
       width: 100%;
-      height: 78px;
+      height: 96px;
       overflow: hidden;
       background: white;
       border-top: 1px solid #f1f5f9;
@@ -134,6 +134,17 @@ html { scroll-behavior: smooth; }
       50%      { transform: scale(1.15); }
     }
 
+    /* ── Claudia and Claude, the hopping rabbits (rabbits.js) ── */
+    .hopper {
+      position: absolute; bottom: 12px; left: 0; will-change: transform;
+      padding: 0; border: 0; background: none;
+    }
+    .hopper svg { display: block; overflow: visible; }
+    .claude { cursor: pointer; }
+    .c-body  { transform-box: fill-box; transform-origin: 50% 100%; }
+    .c-ears  { transform-box: fill-box; transform-origin: 40% 95%; }
+    .c-head  { transform-box: fill-box; transform-origin: 30% 80%; }
+
     /* ── Accessibility ─────────────────────────────────── */
     :focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; border-radius: 4px; }
     .skip-link {
@@ -143,7 +154,57 @@ html { scroll-behavior: smooth; }
     }
     .skip-link:focus { transform: none; }
 
-    /* ── Reduced motion: scenery stays still ─ */
+    /* ── Rabbit train: zigzag rail down to Contact (train.js) ─ */
+    .rail-line { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+    .rail-line svg.rail { position: absolute; top: 0; left: 0; }
+    .rail-ties  { fill: none; stroke: #99f6e4; stroke-width: 20; stroke-dasharray: 4 9; }
+    .rail-steel { fill: none; stroke: #0f766e; stroke-width: 12; stroke-linejoin: round; }
+    .rail-gap   { fill: none; stroke: #f0fdfa; stroke-width: 6; stroke-linejoin: round; }
+    .rail-stop  { fill: #fff; stroke: #0f766e; stroke-width: 3; }
+    .rail-buffer { fill: #0f766e; }
+    .rail-train { position: absolute; inset: 0; }
+    .rail-car { position: absolute; top: 0; left: 0; width: 60px; height: 40px; will-change: transform; }
+    .rail-car svg { display: block; overflow: visible; transform-origin: 30px 26px; }
+    .tr-ink { fill: #0f766e; }
+    .tr-accent { fill: #14b8a6; }
+    .tr-wheel { fill: #0f766e; stroke: #fff; stroke-width: 1.5; }
+    .tr-label { fill: #fff; font: 600 10px Inter, sans-serif; }
+    .tr-fur { fill: #fff; stroke: #0f172a; stroke-width: 1.5; }
+    .tr-ear { fill: #fbcfe8; }
+    .tr-tip { fill: #0f172a; }
+    .tr-nose { fill: #f472b6; }
+    .tr-eye { fill: #0f172a; }
+    .tr-rider { position: absolute; top: 0; left: 0; z-index: 1; will-change: transform; transform-origin: 15px 18px; }
+
+    .rail-flag {
+      position: absolute; padding: 2px 8px;
+      background: #fff; color: #0f172a; border: 1.5px solid #0f766e; border-radius: 6px;
+      font-size: .75rem; font-weight: 600; white-space: nowrap;
+      box-shadow: 0 4px 12px -6px rgba(15, 118, 110, .4);
+    }
+    .rail-flag.is-left, .rail-metric.is-left { transform: translateX(-100%); }
+    .rail-flag small, .rail-metric small { font-weight: 400; color: #475569; margin-left: .3rem; }
+    .rail-metric { animation: rail-rise 2.6s cubic-bezier(.16, 1, .3, 1) forwards; }
+    .rail-metric.is-left { animation-name: rail-rise-left; }
+    @keyframes rail-rise {
+      0%   { opacity: 0; transform: translateY(0) scale(.85); }
+      18%  { opacity: 1; transform: translateY(-24px) scale(1); }
+      75%  { opacity: 1; transform: translateY(-60px); }
+      100% { opacity: 0; transform: translateY(-80px); }
+    }
+    @keyframes rail-rise-left {
+      0%   { opacity: 0; transform: translate(-100%, 0) scale(.85); }
+      18%  { opacity: 1; transform: translate(-100%, -24px) scale(1); }
+      75%  { opacity: 1; transform: translate(-100%, -60px); }
+      100% { opacity: 0; transform: translate(-100%, -80px); }
+    }
+
+    /* keep content clear of the rail lane when the side margin is narrow */
+    @media (max-width: 1159px) {
+      main { padding-left: 2.75rem; }
+    }
+
+    /* ── Reduced motion: scenery stays still, train parks ─ */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .wave-1, .wave-2, .wave-3, .wave-4,
