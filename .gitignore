@@ -1,0 +1,11 @@
+.env
+.env.local
+.env.*.local
+.DS_Store
+
+# Design and analytics work folders: kept locally, not part of the site
+.impeccable/
+.telemetry/
+tracking/
+.claude/*
+!.claude/launch.json
