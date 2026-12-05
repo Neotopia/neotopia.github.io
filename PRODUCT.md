@@ -32,7 +32,7 @@ The bridge between the two halves of the data chain: someone who designs the tra
 
 - Static site on GitHub Pages (neotopia.github.io): plain HTML/CSS/JS, no build step today; Tailwind via Play CDN (flagged by the audit; a static build is an accepted next step).
 - Pages: `index.html` (portfolio), `politique-confidentialite.html` (privacy policy, FR/EN).
-- Consent: Cookiebot (manual blocking) gates GTM / GA4 behind statistics consent; a "Cookie settings" control re-opens the banner. The Cookiebot domain group must authorize `neotopia.github.io` (pending on the account side).
+- Consent: the site's own FR/EN banner (`assets/js/consent.js`). GTM loads on every page with Consent Mode denied; every GTM tag requires `analytics_storage`, so nothing reaches Google before "Accept". A "Cookie settings" control in the footer re-opens the banner.
 - Click tracking via `data-interaction-type` / `data-section` attributes → dataLayer; keep these attributes on interactive elements.
 - **Privacy constraint:** no personal domain (`lisamomas.com` was removed from code and git history) and no personal contact data added to the site. Open question: the privacy policy still lists a personal Gmail as the GDPR contact.
 

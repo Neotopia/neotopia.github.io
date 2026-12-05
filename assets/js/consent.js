@@ -2,13 +2,14 @@
  * consent.js — the site's own cookie consent (replaces Cookiebot).
  *
  * Load it in <head>, before anything else that touches the dataLayer.
- * - Google Consent Mode v2 defaults are set to "denied" first.
- * - Google Tag Manager is only injected after the visitor accepts
- *   ("basic" consent mode): until then no Google script runs at all.
+ * - Google Consent Mode v2 defaults are set to "denied" first, then GTM
+ *   loads on every page. Every GTM tag must require analytics_storage
+ *   ("Require additional consent"): blocked tags send nothing, not even
+ *   the cookieless pings the CNIL counts as needing consent.
  * - The choice is kept in localStorage for 6 months, then asked again.
  * - window.openConsent() reopens the banner ("Cookie settings" buttons).
- * - Refusing after an earlier accept switches consent back to denied,
- *   deletes the Google Analytics cookies and reloads so GTM is gone.
+ * - Refusing after an earlier accept switches consent back to denied and
+ *   deletes the Google Analytics cookies.
  */
 (function () {
   var GTM_ID = 'GTM-K3VG4WXB';
@@ -36,10 +37,7 @@
     try { localStorage.setItem(KEY, JSON.stringify({ analytics: analytics, ts: Date.now() })); } catch (e) {}
   }
 
-  var gtmLoaded = false;
   function loadGTM() {
-    if (gtmLoaded) return;
-    gtmLoaded = true;
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
@@ -47,10 +45,14 @@
     document.head.appendChild(s);
   }
 
-  function grant() {
+  // consent_granted is only pushed when the visitor clicks "Accept": GTM does
+  // not retry a tag blocked at page load, so the Google tag also fires on it.
+  // Pushed on a later page too, it would send a second page_view.
+  var tagStarted = false;   // the Google tag already ran on this page
+  function grant(clicked) {
     gtag('consent', 'update', { analytics_storage: 'granted' });
-    window.dataLayer.push({ event: 'consent_granted' });
-    loadGTM();
+    if (clicked && !tagStarted) window.dataLayer.push({ event: 'consent_granted' });
+    tagStarted = true;
   }
 
   function clearGaCookies() {
@@ -70,14 +72,14 @@
   var text = {
     en: {
       title: 'Cookies',
-      body: 'With your consent, this site uses Google Analytics to measure its audience (pages viewed, clicks). No advertising, no other trackers.',
+      body: 'With your consent, this site uses Google Analytics to measure its audience (pages viewed, clicks). No advertising, no other trackers. You can change your mind at any time from "Cookie settings" at the bottom of the page.',
       more: 'Privacy policy',
       accept: 'Accept',
       refuse: 'Refuse'
     },
     fr: {
       title: 'Cookies',
-      body: 'Avec votre accord, ce site utilise Google Analytics pour mesurer son audience (pages vues, clics). Aucune publicité, aucun autre traceur.',
+      body: 'Avec votre accord, ce site utilise Google Analytics pour mesurer son audience (pages vues, clics). Aucune publicité, aucun autre traceur. Vous pouvez changer d’avis à tout moment via « Gestion des cookies » en bas de page.',
       more: 'Politique de confidentialité',
       accept: 'Accepter',
       refuse: 'Refuser'
@@ -129,16 +131,12 @@
   function hide() { if (banner) banner.hidden = true; }
 
   function choose(analytics) {
-    var before = read();
     save(analytics);
     hide();
     if (analytics) {
-      grant();
-    } else if (gtmLoaded || (before && before.analytics)) {
-      gtag('consent', 'update', { analytics_storage: 'denied' });
-      clearGaCookies();
-      location.reload();
+      grant(true);
     } else {
+      gtag('consent', 'update', { analytics_storage: 'denied' });
       clearGaCookies();
     }
   }
@@ -148,6 +146,7 @@
   /* ── start ────────────────────────────────────────────────────────────── */
   var stored = read();
   if (stored && stored.analytics) grant();
+  loadGTM();
   document.addEventListener('DOMContentLoaded', function () {
     if (!stored) show();
   });

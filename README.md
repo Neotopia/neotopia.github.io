@@ -17,7 +17,7 @@ Covers background, skills, and projects in digital analytics and data.
 
 ## Tracking & privacy
 
-The site uses Google Analytics 4 (via Google Tag Manager, including a server-side container on Cloud Run) for basic audience measurement, with Cookiebot for cookie consent. See the [privacy policy](https://neotopia.github.io/politique-confidentialite.html) for details.
+The site uses Google Analytics 4 (via Google Tag Manager, including a server-side container on Cloud Run) for basic audience measurement, behind the site's own bilingual cookie banner (`assets/js/consent.js`, Google Consent Mode v2: every tag waits for analytics consent). See the [privacy policy](https://neotopia.github.io/politique-confidentialite.html) for details.
 
 ## File structure
 
