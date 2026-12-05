@@ -154,21 +154,29 @@ html { scroll-behavior: smooth; overflow-x: clip; }
     }
     .skip-link:focus { transform: none; }
 
-    /* ── Rabbit train: zigzag rail down to Contact (train.js) ─ */
+    /* ── Rabbit train: wavy rail down to Contact (train.js) ─ */
     .rail-line { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 40; overflow: hidden; }
     .rail-line svg.rail { position: absolute; top: 0; left: 0; }
-    .rail-ties  { fill: none; stroke: #99f6e4; stroke-width: 20; stroke-dasharray: 4 9; }
-    .rail-steel { fill: none; stroke: #0f766e; stroke-width: 12; stroke-linejoin: round; }
-    .rail-gap   { fill: none; stroke: #f0fdfa; stroke-width: 6; stroke-linejoin: round; }
+    .rail-centre { fill: none; stroke: none; }
+    .rail-ties  rect { fill: #8a8170; }
+    .rail-steel { fill: none; stroke: #8a8170; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
     .rail-stop  { fill: #fff; stroke: #0f766e; stroke-width: 3; }
-    .rail-buffer { fill: #0f766e; }
+    .rail-buffer { fill: #8a8170; }
     .rail-train { position: absolute; inset: 0; }
     .rail-car { position: absolute; top: 0; left: 0; width: 60px; height: 40px; will-change: transform; }
     .rail-car svg { display: block; overflow: visible; transform-origin: 30px 26px; }
-    .tr-ink { fill: #0f766e; }
-    .tr-accent { fill: #14b8a6; }
-    .tr-wheel { fill: #0f766e; stroke: #fff; stroke-width: 1.5; }
-    .tr-label { fill: #fff; font: 600 10px Inter, sans-serif; }
+    /* colours of Lisa's 3D-printed engine */
+    .tr-yellow { fill: #f5c518; }
+    .tr-yellow-dark { fill: #e0ab00; }
+    .tr-window { fill: #5b4a8a; }
+    .tr-lilac { fill: #b9a3dd; }
+    .tr-pilot { fill: #fff; stroke: #b9a3dd; stroke-width: 1; }
+    .tr-chevron { fill: none; stroke: #b9a3dd; stroke-width: 1.5; }
+    .tr-wheel { fill: #b9a3dd; stroke: #fff; stroke-width: 1.5; }
+    .tr-spoke { stroke: #fff; stroke-width: .8; }
+    .tr-rod { fill: #fff; stroke: #8f7ab8; stroke-width: .6; }
+    .tr-pipe-shine { fill: #fde68a; }
+    .tr-label { fill: #4c1d95; font: 600 10px Inter, sans-serif; }
     .tr-fur { fill: #fff; stroke: #0f172a; stroke-width: 1.5; }
     .tr-ear { fill: #fbcfe8; }
     .tr-tip { fill: #0f172a; }

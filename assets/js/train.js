@@ -3,11 +3,10 @@
  * to the Contact section and the rabbit's train rides it as the visitor
  * scrolls.
  *
- * Wide screens (side margins wide enough): the rail zigzags, running down
- * the left margin beside one section and crossing to the right margin in the
- * empty padding between two sections, so it never passes under text.
- * Narrower screens: it stays in a lane on the left edge with a small wiggle
- * between sections (the content is padded clear of that lane in style.css).
+ * The rail always stays on the left: a gentle, regular wave (two steel rails
+ * on wooden ties) whose size does not grow with the screen. Wide screens put
+ * it in the left margin; narrower ones in a lane on the left edge (the
+ * content is padded clear of that lane in style.css).
  *
  * Each section is a stop with a portfolio KPI parked beside it (see kpis). Under prefers-reduced-motion the
  * train stays parked at the start and nothing is released.
@@ -16,24 +15,25 @@
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var CAR_GAP = 62;            // distance between car centres along the rail
   var LANE_X = 23;             // rail position when it stays on the left edge
-  var MIN_MARGIN = 130;        // side margin needed for the zigzag
+  var MIN_MARGIN = 130;        // left margin needed to move the rail into it
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var labels = ['Tracking', 'BigQuery', 'dbt', 'Dashboard'];
 
   // KPI tags parked at each stop, keyed by section id. Figures come from the
-  // portfolio's own copy; update them here when the portfolio changes.
+  // portfolio's own copy; growth figures are over the last 12 months (rolling),
+  // so recount them whenever the portfolio is updated.
   var kpis = {
     en: {
       about:    ['4+ years', 'tracking & data quality'],
-      skills:   ['+3 skills', 'vs last year: Python, dbt, BigQuery'],
-      projects: ['3 projects', '+1 vs last year'],
+      skills:   ['+3 skills', 'last 12 months: Python, dbt, BigQuery'],
+      projects: ['3 projects', '+1 in the last 12 months'],
       contact:  ['+1 contact?', 'your move']
     },
     fr: {
       about:    ['4+ ans', 'tracking & qualité de la donnée'],
-      skills:   ['+3 compétences', 'vs l\'an dernier : Python, dbt, BigQuery'],
-      projects: ['3 projets', '+1 vs l\'an dernier'],
+      skills:   ['+3 compétences', 'sur 12 mois glissants : Python, dbt, BigQuery'],
+      projects: ['3 projets', '+1 sur 12 mois glissants'],
       contact:  ['+1 contact ?', 'à vous de jouer']
     }
   };
@@ -50,21 +50,46 @@
   function add(p, name, attrs) { var n = el(name, attrs); p.appendChild(n); return n; }
 
   /* cars are drawn facing +x with the rail at y = 0, then rotated along it */
+  // the loco follows Lisa's 3D-printed tank engine: yellow cab over the back
+  // wheel, boiler over the other two, lilac frame, chevron pilot at the front
   function locoSVG() {
     var s = el('svg', { width: 60, height: 40, viewBox: '-30 -26 60 40', 'aria-hidden': 'true' });
-    add(s, 'rect', { x: 10, y: -20, width: 6, height: 9, rx: 1.5, class: 'tr-ink' });
-    add(s, 'rect', { x: -6, y: -13, width: 30, height: 15, rx: 7, class: 'tr-accent' });
-    add(s, 'rect', { x: -26, y: -17, width: 22, height: 19, rx: 3, class: 'tr-ink' });
-    add(s, 'rect', { x: -27, y: 2, width: 52, height: 4, rx: 2, class: 'tr-ink' });
-    [-16, 0, 16].forEach(function (x) { add(s, 'circle', { cx: x, cy: 7, r: 4.5, class: 'tr-wheel' }); });
+    add(s, 'rect', { x: -9, y: -12, width: 28, height: 13, rx: 6, class: 'tr-yellow' });      // boiler
+    add(s, 'rect', { x: 17, y: -12, width: 4, height: 13, rx: 2, class: 'tr-yellow-dark' });  // smokebox door
+    add(s, 'rect', { x: -1, y: -15, width: 4, height: 4, rx: 1.5, class: 'tr-yellow' });      // domes
+    add(s, 'rect', { x: 5, y: -15, width: 4, height: 4, rx: 1.5, class: 'tr-yellow' });
+    add(s, 'rect', { x: 12, y: -19, width: 4, height: 8, class: 'tr-yellow' });               // chimney
+    add(s, 'rect', { x: 11, y: -20, width: 6, height: 2, rx: 1, class: 'tr-yellow-dark' });
+    add(s, 'rect', { x: -9, y: -6, width: 22, height: 7, class: 'tr-yellow' });               // side tank
+    add(s, 'rect', { x: -25, y: -19, width: 17, height: 20, rx: 1, class: 'tr-yellow' });     // cab
+    add(s, 'rect', { x: -27, y: -21, width: 21, height: 3, rx: 1, class: 'tr-yellow-dark' }); // roof
+    add(s, 'rect', { x: -23, y: -16, width: 6, height: 7, rx: 1, class: 'tr-window' });
+    add(s, 'rect', { x: -15, y: -16, width: 5, height: 7, rx: 1, class: 'tr-window' });
+    add(s, 'rect', { x: -26, y: 1, width: 49, height: 4, rx: 1, class: 'tr-lilac' });         // frame
+    add(s, 'rect', { x: 21, y: -3, width: 4, height: 4, rx: 1, class: 'tr-yellow' });         // buffer
+    add(s, 'path', { d: 'M20 5 H27 L24 11 H20 Z', class: 'tr-pilot' });                      // chevron pilot
+    add(s, 'path', { d: 'M21 6 L23 9 M23 6 L25 8', class: 'tr-chevron' });
+    [-14, 0, 14].forEach(function (x) {
+      add(s, 'circle', { cx: x, cy: 7, r: 5, class: 'tr-wheel' });
+      add(s, 'path', { d: 'M' + x + ' 3 V11 M' + (x - 4) + ' 7 H' + (x + 4), class: 'tr-spoke' });
+    });
+    add(s, 'rect', { x: -15, y: 7.5, width: 30, height: 2, rx: 1, class: 'tr-rod' });       // coupling rod
     return s;
   }
+  // each wagon is a flatcar carrying a section of pipe: together they make
+  // the data pipeline (Tracking → BigQuery → dbt → Dashboard)
   function wagonSVG(text) {
     var s = el('svg', { width: 60, height: 40, viewBox: '-30 -26 60 40', 'aria-hidden': 'true' });
-    add(s, 'rect', { x: -27, y: -14, width: 54, height: 17, rx: 3, class: 'tr-ink' });
-    add(s, 'rect', { x: -28, y: 2, width: 56, height: 4, rx: 2, class: 'tr-ink' });
-    [-16, 16].forEach(function (x) { add(s, 'circle', { cx: x, cy: 7, r: 4.5, class: 'tr-wheel' }); });
-    var t = add(s, 'text', { x: 0, y: -2, 'text-anchor': 'middle', class: 'tr-label' });
+    add(s, 'rect', { x: -26, y: -14, width: 52, height: 14, rx: 7, class: 'tr-yellow' });     // pipe
+    add(s, 'rect', { x: -26, y: -12, width: 52, height: 3, rx: 1.5, class: 'tr-pipe-shine' });
+    add(s, 'rect', { x: -29, y: -16, width: 5, height: 18, rx: 1.5, class: 'tr-lilac' });     // flanges
+    add(s, 'rect', { x: 24, y: -16, width: 5, height: 18, rx: 1.5, class: 'tr-lilac' });
+    add(s, 'rect', { x: -27, y: 1, width: 54, height: 4, rx: 1, class: 'tr-lilac' });         // flatcar
+    [-16, 16].forEach(function (x) {
+      add(s, 'circle', { cx: x, cy: 7, r: 4.5, class: 'tr-wheel' });
+      add(s, 'path', { d: 'M' + x + ' 3.5 V10.5 M' + (x - 3.5) + ' 7 H' + (x + 3.5), class: 'tr-spoke' });
+    });
+    var t = add(s, 'text', { x: 0, y: -4, 'text-anchor': 'middle', class: 'tr-label' });
     t.textContent = text;
     return s;
   }
@@ -124,40 +149,45 @@
     return { left: r.left, right: r.right };
   }
 
+  // the rail's centre line at height y: a gentle, regular wave in the left
+  // margin, the same shape whatever the screen width
+  function waveX(g, y) { return g.cx + g.amp * Math.sin(2 * Math.PI * (y - g.y0) / g.wave); }
+
   function buildPath(secs) {
     var W = document.documentElement.clientWidth;
     contentBox = measureContent();
-    var margin = Math.min(contentBox.left, W - contentBox.right);
-    zigzag = margin >= MIN_MARGIN;
-    var leftX = zigzag ? contentBox.left / 2 : LANE_X;
-    var rightX = zigzag ? (contentBox.right + W) / 2 : LANE_X;
+    zigzag = contentBox.left >= MIN_MARGIN;
+    var g = {
+      cx: zigzag ? Math.min(contentBox.left / 2, 90) : LANE_X,
+      amp: zigzag ? 12 : 9,
+      wave: Math.max(600, Math.min(800, window.innerHeight * 0.9))
+    };
 
     // start where the train's last wagon sits when the page is at the top,
     // so no bare rail sticks out above a train that cannot go there
     var startY = Math.max(secs[0].top + 110,
       window.innerHeight * 0.6 - CAR_GAP * (cars.length - 1) - 12);
+    g.y0 = startY;
     var last = secs[secs.length - 1];
     var endY = last.bottom - 60;                       // the line ends at Contact
-    var pts = [], d = 'M' + leftX + ' ' + startY;
-    secs.forEach(function (s, i) {
-      // the hero keeps the rail on the left (its decorative widgets are on the right)
-      var x = (zigzag && i % 2 === 1) ? rightX : leftX;
-      pts.push({ x: x, y: Math.max(startY, s.top + 40), section: s });
+    var line = [];
+    for (var y = startY; y < endY; y += 8) line.push({ x: waveX(g, y), y: y });
+    line.push({ x: waveX(g, endY), y: endY });
+    var d = line.map(function (q, i) { return (i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); }).join(' ');
+    var pts = secs.map(function (s) {
+      var py = Math.max(startY, s.top + 40);
+      return { x: waveX(g, py), y: py, section: s };
     });
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i], next = pts[i + 1];
-      if (!next) { d += ' L' + p.x + ' ' + endY; break; }
-      var boundary = secs[i + 1].top;                  // empty padding on both sides
-      var span = 48;
-      d += ' L' + p.x + ' ' + (boundary - span);
-      if (Math.abs(next.x - p.x) < 1) {
-        // narrow lane: a small wiggle so the line reads as a railway
-        d += ' C' + (p.x + 12) + ' ' + (boundary - span / 3) + ' ' + (p.x + 12) + ' ' + (boundary + span / 3) + ' ' + p.x + ' ' + (boundary + span);
-      } else {
-        d += ' C' + p.x + ' ' + boundary + ' ' + next.x + ' ' + boundary + ' ' + next.x + ' ' + (boundary + span);
-      }
-    }
-    return { d: d, pts: pts, endY: endY };
+    return { d: d, line: line, pts: pts, endY: endY, g: g };
+  }
+
+  // a polyline shifted sideways by `off` px along the rail's normal
+  function offsetLine(line, off) {
+    return line.map(function (q, i) {
+      var a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)];
+      var dx = b.x - a.x, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1;
+      return (i ? 'L' : 'M') + (q.x - dy / n * off).toFixed(1) + ' ' + (q.y + dx / n * off).toFixed(1);
+    }).join(' ');
   }
 
   function draw() {
@@ -169,14 +199,25 @@
     layer.style.width = W + 'px';
     layer.style.height = H + 'px';
     var built = buildPath(secs);
+    var gauge = zigzag ? 7 : 6;                        // half the distance between the rails
 
     svg = el('svg', { class: 'rail', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, focusable: 'false' });
-    add(svg, 'path', { d: built.d, class: 'rail-ties' });
-    path = add(svg, 'path', { d: built.d, class: 'rail-steel' });
-    add(svg, 'path', { d: built.d, class: 'rail-gap' });
-    built.pts.forEach(function (p) { add(svg, 'circle', { cx: p.x, cy: p.y + 30, r: 7, class: 'rail-stop' }); });
-    var endPt = built.pts[built.pts.length - 1];
-    add(svg, 'rect', { x: endPt.x - 14, y: built.endY - 3, width: 28, height: 7, rx: 2, class: 'rail-buffer' });
+    path = add(svg, 'path', { d: built.d, class: 'rail-centre' });
+
+    // ties, square to the curve, every 20 px (like the 3D-printed track)
+    var len0 = path.getTotalLength(), ties = add(svg, 'g', { class: 'rail-ties' });
+    for (var l = 4; l < len0; l += 20) {
+      var a = path.getPointAtLength(Math.max(0, l - 2)), b = path.getPointAtLength(Math.min(len0, l + 2));
+      var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      var c = path.getPointAtLength(l), half = gauge + 7;
+      add(ties, 'rect', { x: -2.5, y: -half, width: 4, height: half * 2, rx: 1,
+        transform: 'translate(' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')' });
+    }
+    add(svg, 'path', { d: offsetLine(built.line, -gauge), class: 'rail-steel' });
+    add(svg, 'path', { d: offsetLine(built.line, gauge), class: 'rail-steel' });
+    built.pts.forEach(function (p) { add(svg, 'circle', { cx: waveX(built.g, p.y + 30), cy: p.y + 30, r: 6, class: 'rail-stop' }); });
+    var endX = waveX(built.g, built.endY);
+    add(svg, 'rect', { x: endX - gauge - 6, y: built.endY - 3, width: gauge * 2 + 12, height: 7, rx: 2, class: 'rail-buffer' });
     layer.insertBefore(svg, layer.firstChild);
 
     total = path.getTotalLength();
@@ -213,9 +254,7 @@
 
   function place(node, x) {
     // tags sit in the open margin: away from the content column
-    var towardsOuter = zigzag && x > contentBox.right;
-    node.style.left = (towardsOuter ? x - 16 : x + 16) + 'px';
-    if (towardsOuter) node.classList.add('is-left');
+    node.style.left = (x + 26) + 'px';
   }
 
   /* ── train ────────────────────────────────────────────────────────────── */
