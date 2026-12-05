@@ -191,7 +191,7 @@
   }
 
   function draw() {
-    layer.querySelectorAll('svg.rail, .rail-flag, .rail-metric').forEach(function (n) { n.remove(); });
+    layer.querySelectorAll('svg.rail, .rail-flag').forEach(function (n) { n.remove(); });
     var secs = sections();
     if (!secs.length) return;
     var W = document.documentElement.clientWidth;
