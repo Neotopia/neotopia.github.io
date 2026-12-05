@@ -1,27 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Cookiebot — manual mode: Cookiebot is only allowed to block the GTM script
-       (via type="text/plain" data-cookieconsent="statistics" below), instead of
-       auto mode, which scans/intercepts every script on the page and conflicts
-       with the Tailwind CDN (utility classes not generated). -->
-  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="44696c03-0291-4f8c-824c-dc82c7c706fa" type="text/javascript"></script>
-
-  <!-- dataLayer state — global variables available before the GTM container loads -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({site_name: 'My portfolio'});
-  </script>
-
-  <!-- Google Tag Manager — manually blocked until "Statistics" consent is granted;
-       Cookiebot switches this script back to text/javascript and runs it
-       automatically as soon as that consent is given. -->
-  <script type="text/plain" data-cookieconsent="statistics">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-K3VG4WXB');</script>
-  <!-- End Google Tag Manager -->
+  <!-- Consent first: sets Consent Mode defaults and loads GTM only after "Accept" -->
+  <script src="assets/js/consent.js?v=1"></script>
+  <script>dataLayer.push({site_name: 'My portfolio'});</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lisa Momas — Privacy Policy / Politique de confidentialité</title>
@@ -34,17 +16,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js?v=9"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
   <style>
     section + section { margin-top: 2.25rem; }
     h2 { scroll-margin-top: 90px; }
   </style>
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3VG4WXB"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
   <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
 
@@ -72,7 +50,7 @@
   <main id="main" class="max-w-3xl mx-auto px-6 pt-28 pb-20">
 
     <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-2" data-i18n="privacy.title">Privacy Policy</h1>
-    <p class="text-sm text-slate-500 mb-6" data-i18n="privacy.updated">Last updated: August 29, 2026</p>
+    <p class="text-sm text-slate-500 mb-6" data-i18n="privacy.updated">Last updated: December 5, 2026</p>
 
     <p class="text-slate-600 leading-relaxed mb-10" data-i18n="privacy.intro" data-i18n-html>This site is a personal, non-commercial portfolio. For any question about your data, or to exercise your rights, you can write at any time to <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>.</p>
 
@@ -93,8 +71,8 @@
 
     <section>
       <h2 class="text-xl font-semibold text-slate-900 mb-2" data-i18n="privacy.s5.title">4. Cookies used</h2>
-      <p class="text-slate-600 leading-relaxed" data-i18n="privacy.s5.body">Only one category of cookie is used: audience measurement (Google Analytics 4). No advertising, social media, or third-party sharing cookies are set. The exact list of cookies, their names and lifetimes is available and kept up to date in the cookie consent banner.</p>
-      <button onclick="if (window.Cookiebot) Cookiebot.renew();" class="mt-3 text-sm font-medium text-teal-700 hover:underline" data-i18n="privacy.manageCookies" data-interaction-type="cta" data-section="privacy">Manage my cookie preferences</button>
+      <p class="text-slate-600 leading-relaxed" data-i18n="privacy.s5.body">Only one category of cookie is used: audience measurement (Google Analytics 4). No advertising, social media, or third-party sharing cookies are set. Cookies set only after you accept: _ga (distinguishes visitors, 13 months) and _ga_&lt;ID&gt; (keeps the session state, 13 months). Your choice itself is stored in your browser (localStorage key "consent", not a cookie) for 6 months; after that you are asked again.</p>
+      <button onclick="openConsent()" class="mt-3 text-sm font-medium text-teal-700 hover:underline" data-i18n="privacy.manageCookies" data-interaction-type="cta" data-section="privacy">Manage my cookie preferences</button>
     </section>
 
     <section>
@@ -104,7 +82,7 @@
 
     <section>
       <h2 class="text-xl font-semibold text-slate-900 mb-2" data-i18n="privacy.s7.title">6. Retention period</h2>
-      <p class="text-slate-600 leading-relaxed" data-i18n="privacy.s7.body">Analytics data is kept for a maximum of 14 months, in line with CNIL recommendations for audience-measurement cookies. Consent choices themselves are stored for up to 12 months.</p>
+      <p class="text-slate-600 leading-relaxed" data-i18n="privacy.s7.body">Analytics data is kept for a maximum of 14 months, in line with CNIL recommendations for audience-measurement cookies. Consent choices themselves are stored for 6 months.</p>
     </section>
 
     <section>
@@ -128,7 +106,7 @@
   <footer class="border-t border-slate-100 py-6">
     <div class="max-w-3xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm text-slate-500">
       <span>© 2026 Lisa Momas</span>
-      <button onclick="if (window.Cookiebot) Cookiebot.renew();" class="hover:text-teal-600 transition-colors"
+      <button onclick="openConsent()" class="hover:text-teal-600 transition-colors"
          data-i18n="footer.cookies" data-interaction-type="cta" data-section="footer">Cookie settings</button>
       <a href="index.html" class="hover:text-teal-600 transition-colors" data-i18n="nav.back">← Back to portfolio</a>
     </div>
@@ -141,7 +119,7 @@
         'nav.back': '← Back to portfolio',
         'nav.skip': 'Skip to content',
         'privacy.title': 'Privacy Policy',
-        'privacy.updated': 'Last updated: August 29, 2026',
+        'privacy.updated': 'Last updated: December 5, 2026',
         'privacy.intro': 'This site is a personal, non-commercial portfolio. For any question about your data, or to exercise your rights, you can write at any time to <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>.',
         'privacy.s2.title': '1. Data collected',
         'privacy.s2.body': 'This site does not have a contact form and does not knowingly collect any directly identifying personal data. Once you consent to cookies, Google Analytics 4 automatically collects: pages viewed, clicks (categorised as interaction type, platform, page section, project name), device and browser type, approximate location (derived from an anonymised IP address), and the referring site. No advertising or social media tracking is used.',
@@ -150,12 +128,12 @@
         'privacy.s4.title': '3. Legal basis',
         'privacy.s4.body': 'Processing is based on your consent (Article 6(1)(a) GDPR), collected via the cookie banner before any audience-measurement cookie is set. You can withdraw your consent at any time (see section 7).',
         'privacy.s5.title': '4. Cookies used',
-        'privacy.s5.body': 'Only one category of cookie is used: audience measurement (Google Analytics 4). No advertising, social media, or third-party sharing cookies are set. The exact list of cookies, their names and lifetimes is available and kept up to date in the cookie consent banner.',
+        'privacy.s5.body': 'Only one category of cookie is used: audience measurement (Google Analytics 4). No advertising, social media, or third-party sharing cookies are set. Cookies set only after you accept: _ga (distinguishes visitors, 13 months) and _ga_&lt;ID&gt; (keeps the session state, 13 months). Your choice itself is stored in your browser (localStorage key "consent", not a cookie) for 6 months; after that you are asked again.',
         'privacy.manageCookies': 'Manage my cookie preferences',
         'privacy.s6.title': '5. Recipients and transfers outside the EU',
         'privacy.s6.body': "Data collected via Google Analytics is processed by Google LLC (processor), which may process it in the United States. This transfer is governed by the European Commission's Standard Contractual Clauses. Data is not sold or shared with any other third party.",
         'privacy.s7.title': '6. Retention period',
-        'privacy.s7.body': 'Analytics data is kept for a maximum of 14 months, in line with CNIL recommendations for audience-measurement cookies. Consent choices themselves are stored for up to 12 months.',
+        'privacy.s7.body': 'Analytics data is kept for a maximum of 14 months, in line with CNIL recommendations for audience-measurement cookies. Consent choices themselves are stored for 6 months.',
         'privacy.s8.title': '7. Your rights',
         'privacy.s8.body': 'Under GDPR, you have the right to access, rectify, erase, restrict, or object to the processing of your data, and to data portability. You can withdraw your consent at any time using the "Manage my cookie preferences" button above. To exercise any of these rights, contact <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>. You also have the right to lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-700 hover:underline">cnil.fr</a>).',
         'privacy.s9.title': '8. Security',
@@ -168,7 +146,7 @@
         'nav.back': '← Retour au portfolio',
         'nav.skip': 'Aller au contenu',
         'privacy.title': 'Politique de confidentialité',
-        'privacy.updated': 'Dernière mise à jour : 29 août 2026',
+        'privacy.updated': 'Dernière mise à jour : 5 décembre 2026',
         'privacy.intro': 'Ce site est un portfolio personnel, à but non commercial. Pour toute question sur vos données, ou pour exercer vos droits, vous pouvez écrire à tout moment à <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>.',
         'privacy.s2.title': '1. Données collectées',
         'privacy.s2.body': "Ce site ne comporte pas de formulaire de contact et ne collecte sciemment aucune donnée personnelle directement identifiante. Une fois votre consentement donné, Google Analytics 4 collecte automatiquement : les pages consultées, les clics (catégorisés par type d'interaction, plateforme, section de page, nom de projet), le type d'appareil et de navigateur, la localisation approximative (déduite d'une adresse IP anonymisée), et le site d'origine. Aucun traceur publicitaire ou de média social n'est utilisé.",
@@ -177,12 +155,12 @@
         'privacy.s4.title': '3. Base légale',
         'privacy.s4.body': "Le traitement repose sur votre consentement (article 6.1.a du RGPD), recueilli via le bandeau de gestion des cookies avant tout dépôt de cookie de mesure d'audience. Vous pouvez retirer votre consentement à tout moment (voir section 7).",
         'privacy.s5.title': '4. Cookies utilisés',
-        'privacy.s5.body': "Une seule catégorie de cookie est utilisée : la mesure d'audience (Google Analytics 4). Aucun cookie publicitaire, de média social, ou de partage avec des tiers n'est déposé. La liste précise des cookies, leurs noms et durées de vie, est disponible et tenue à jour dans le bandeau de gestion des cookies.",
+        'privacy.s5.body': "Une seule catégorie de cookie est utilisée : la mesure d'audience (Google Analytics 4). Aucun cookie publicitaire, de média social, ou de partage avec des tiers n'est déposé. Cookies déposés uniquement après acceptation : _ga (distingue les visiteurs, 13 mois) et _ga_&lt;ID&gt; (conserve l'état de la session, 13 mois). Votre choix lui-même est enregistré dans votre navigateur (clé localStorage « consent », pas un cookie) pendant 6 mois ; il vous est ensuite redemandé.",
         'privacy.manageCookies': 'Gérer mes préférences de cookies',
         'privacy.s6.title': '5. Destinataires et transferts hors UE',
         'privacy.s6.body': "Les données collectées via Google Analytics sont traitées par Google LLC (sous-traitant), susceptible de les traiter aux États-Unis. Ce transfert est encadré par les clauses contractuelles types de la Commission européenne. Les données ne sont ni vendues ni partagées avec un autre tiers.",
         'privacy.s7.title': '6. Durée de conservation',
-        'privacy.s7.body': "Les données analytics sont conservées 14 mois maximum, conformément aux recommandations de la CNIL pour les cookies de mesure d'audience. Les choix de consentement eux-mêmes sont conservés jusqu'à 12 mois.",
+        'privacy.s7.body': "Les données analytics sont conservées 14 mois maximum, conformément aux recommandations de la CNIL pour les cookies de mesure d'audience. Les choix de consentement eux-mêmes sont conservés 6 mois.",
         'privacy.s8.title': '7. Vos droits',
         'privacy.s8.body': 'Conformément au RGPD, vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation et d\'opposition au traitement de vos données, ainsi que d\'un droit à la portabilité. Vous pouvez retirer votre consentement à tout moment via le bouton « Gérer mes préférences de cookies » ci-dessus. Pour exercer l\'un de ces droits, contactez <a href="mailto:lisa.learning8@gmail.com" class="text-teal-700 hover:underline">lisa.learning8@gmail.com</a>. Vous disposez également du droit d\'introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener" class="text-teal-700 hover:underline">cnil.fr</a>).',
         'privacy.s9.title': '8. Sécurité',

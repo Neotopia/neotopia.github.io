@@ -212,3 +212,20 @@ html { scroll-behavior: smooth; overflow-x: clip; }
       .rabbit-track, .rabbit-track * { animation: none !important; }
       .card-hover, .card-hover:hover { transition: none; transform: none; }
     }
+
+    /* ── Cookie consent banner (consent.js) ─────────────── */
+    .consent {
+      position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 60;
+      max-width: 34rem; margin-left: auto; padding: 1rem 1.1rem;
+      background: #fff; color: #0f172a; border: 1px solid #ccfbf1; border-radius: 12px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, .35); font-size: .9rem;
+    }
+    .consent[hidden] { display: none; }
+    .consent__title { font-weight: 700; margin-bottom: .25rem; }
+    .consent__body { color: #475569; line-height: 1.5; }
+    .consent__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .8rem; }
+    .consent__more { margin-right: auto; color: #0f766e; text-decoration: underline; }
+    .consent__btn {
+      min-height: 2.5rem; padding: 0 1.1rem; border-radius: 8px; font-weight: 600;
+      background: #0f766e; color: #fff; border: 2px solid #0f766e; cursor: pointer;
+    }
